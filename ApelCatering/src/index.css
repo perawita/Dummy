@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #173D25;
+  --color-secondary: #27833B;
+  --color-accent: #D9342B;
+  --color-cream: #FFF9F1;
+  --color-sage: #EDF5EA;
+  --color-sage-border: #D5E4CE;
+  --color-ink: #202820;
+  --color-ink-muted: #526052;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+    scroll-padding-top: 84px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(39, 131, 59, 0.55) #FFF9F1;
+  }
+
+  /* Custom Scrollbar untuk WebKit (Chrome, Safari, Edge) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FFF9F1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(39, 131, 59, 0.5);
+    border-radius: 9999px;
+    border: 2px solid #FFF9F1;
+    transition: background-color 150ms ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #173D25;
+  }
+
+  /* Custom Scrollbar lebih ramping untuk dropdown & modal internal */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(39, 131, 59, 0.45) transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(39, 131, 59, 0.4);
+    border-radius: 9999px;
+    border: none;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #173D25;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Sembunyikan panah bawaan browser pada input number */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+/* Native dialog modal backdrop & entrance */
+dialog::backdrop {
+  background-color: rgba(23, 61, 37, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+dialog[open] {
+  animation: dialog-pop 180ms ease-out;
+}
+
+@keyframes dialog-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Marquee animasi scroll testimoni */
+@keyframes testimonial-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.testimonial-marquee {
+  display: flex;
+  width: max-content;
+  animation: testimonial-scroll 34s linear infinite;
+}
+
+.testimonial-marquee:hover,
+.testimonial-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

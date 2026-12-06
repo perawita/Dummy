@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>/images/hero-dashboard.webp</image:loc>
+      <image:title>Apel Catering Malang — Setup Prasmanan dan Dekorasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/hero-nasikotak.webp</image:loc>
+      <image:title>Nasi Kotak Paket Lengkap Apel Catering</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/paket-hemat.webp</image:loc>
+      <image:title>Nasi Kotak Paket Hemat Apel Catering</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/paket-spesial.webp</image:loc>
+      <image:title>Nasi Kotak Paket Spesial Ayam Bakar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/paket-premium.webp</image:loc>
+      <image:title>Nasi Kotak Paket Premium Rendang</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/paket-lengkap.webp</image:loc>
+      <image:title>Nasi Kotak Paket Lengkap Dua Lauk</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/prasmanan-1.webp</image:loc>
+      <image:title>Setup Prasmanan Indoor Apel Catering</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/tumpeng-1.webp</image:loc>
+      <image:title>Nasi Tumpeng Tradisional Apel Catering</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/snack-box.webp</image:loc>
+      <image:title>Snack Box dan Packaging Rapi Apel Catering</image:title>
+    </image:image>
+  </url>
+</urlset>
