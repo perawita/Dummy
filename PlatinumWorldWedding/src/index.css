@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pww-black: #080808;
+    --pww-dark-gray: #242424;
+    --pww-gold: #d4af37;
+    --pww-champagne: #e8d5a3;
+    --pww-ivory: #f8f5ef;
+    --pww-white: #ffffff;
+  }
+
+  html {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    scroll-behavior: smooth;
+    color: var(--pww-white);
+    background-color: var(--pww-black);
+    scrollbar-width: thin;
+    scrollbar-color: #d4af37 #080808;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  .font-script {
+    font-family: "Great Vibes", cursive;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e8d5a3 0%, #d4af37 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e8d5a3;
+}
+
+dialog[open] {
+  animation: dialogPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dialogPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes crownFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-crown-float {
+  animation: crownFloat 5.5s ease-in-out infinite;
+}
+
+@keyframes bokehDrift {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateY(-6px) scale(1.08);
+  }
+}
+
+.animate-bokeh-1 {
+  animation: bokehDrift 6s ease-in-out infinite;
+}
+
+.animate-bokeh-2 {
+  animation: bokehDrift 8s ease-in-out 1.5s infinite;
+}
+
+.animate-bokeh-3 {
+  animation: bokehDrift 7s ease-in-out 3s infinite;
+}
+
+@keyframes chandelierSway {
+  0%,
+  100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+
+.animate-chandelier-sway {
+  transform-origin: 1080px 0px;
+  animation: chandelierSway 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-crown-float,
+  .animate-bokeh-1,
+  .animate-bokeh-2,
+  .animate-bokeh-3,
+  .animate-chandelier-sway {
+    animation: none;
+  }
+}
