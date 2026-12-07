@@ -1,0 +1,7 @@
+<svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="400" fill="#102438"/>
+  <path d="M0 320H640" stroke="#F28C28" stroke-width="4"/>
+  <rect x="130" y="130" width="160" height="190" fill="#0B1929" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="2"/>
+  <path d="M350 320V160H490V320" stroke="#F28C28" stroke-width="3"/>
+  <path d="M350 210H490M350 260H490M420 160V320" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+</svg>

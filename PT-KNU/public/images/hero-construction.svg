@@ -1,0 +1,25 @@
+<svg viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#0B1929"/>
+  <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500" stroke="#102438" stroke-width="1.5"/>
+  <!-- Tower Crane -->
+  <path d="M160 440V110M185 440V110M160 110H185M160 160L185 185M160 210L185 235M160 260L185 285M160 310L185 335M160 360L185 385" stroke="#F28C28" stroke-width="3"/>
+  <path d="M90 130H540L510 100H140L90 130Z" stroke="#F28C28" stroke-width="3" fill="#102438" fill-opacity="0.6"/>
+  <path d="M460 130V210" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="445" y="210" width="30" height="14" rx="2" fill="#F28C28"/>
+  <!-- Main Commercial Building Structure -->
+  <rect x="240" y="190" width="230" height="250" fill="#102438" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="265" y="220" width="38" height="24" fill="#F28C28" fill-opacity="0.85"/>
+  <rect x="320" y="220" width="38" height="24" fill="#FFFFFF" fill-opacity="0.18"/>
+  <rect x="375" y="220" width="38" height="24" fill="#FFFFFF" fill-opacity="0.18"/>
+  <rect x="265" y="265" width="38" height="24" fill="#FFFFFF" fill-opacity="0.18"/>
+  <rect x="320" y="265" width="38" height="24" fill="#F28C28" fill-opacity="0.5"/>
+  <rect x="375" y="265" width="38" height="24" fill="#FFFFFF" fill-opacity="0.18"/>
+  <rect x="265" y="310" width="38" height="24" fill="#FFFFFF" fill-opacity="0.18"/>
+  <rect x="320" y="310" width="38" height="24" fill="#FFFFFF" fill-opacity="0.18"/>
+  <rect x="375" y="310" width="38" height="24" fill="#F28C28" fill-opacity="0.7"/>
+  <!-- Secondary Structure -->
+  <rect x="500" y="260" width="180" height="180" fill="#152E47" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+  <path d="M500 310H680M500 360H680M560 260V440M620 260V440" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2"/>
+  <!-- Ground Line -->
+  <path d="M60 440H740" stroke="#F28C28" stroke-width="4" stroke-linecap="round"/>
+</svg>
