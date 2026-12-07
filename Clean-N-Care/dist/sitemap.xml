@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>/images/hero-car.webp</image:loc>
+      <image:title>Clean N Care Semarang — Auto Detailing &amp; Car Salon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/service-wash.webp</image:loc>
+      <image:title>Cuci Mobil Clean N Care Semarang</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/service-detailing.webp</image:loc>
+      <image:title>Auto Detailing Clean N Care Semarang</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/service-coating.webp</image:loc>
+      <image:title>Nano Coating Clean N Care Semarang</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/service-polish.webp</image:loc>
+      <image:title>Poles Mobil Clean N Care Semarang</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/service-interior.webp</image:loc>
+      <image:title>Interior Cleaning Clean N Care Semarang</image:title>
+    </image:image>
+  </url>
+</urlset>
