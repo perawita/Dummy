@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-obsidian: #121417;
+    --brand-charcoal: #1E2228;
+    --brand-gold: #B5892E;
+    --brand-gold-soft: #F7F1E3;
+    --brand-ivory: #FAF8F5;
+    --brand-border: #E6E0D4;
+    --brand-muted: #5E5B54;
+  }
+
+  html {
+    font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    scroll-behavior: smooth;
+    color: var(--brand-obsidian);
+    background-color: #ffffff;
+    scrollbar-width: thin;
+    scrollbar-color: #b5892e #faf8f5;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf8f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4af5a 0%, #b5892e 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9a7222;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #121417;
+}
+
+dialog[open] {
+  animation: dialogPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dialogPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toothFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes goldPulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-tooth-float {
+  animation: toothFloat 5.5s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  transform-origin: 180px 180px;
+  animation: orbitSlow 48s linear infinite;
+}
+
+.animate-gold-pulse {
+  animation: goldPulse 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tooth-float,
+  .animate-orbit-slow,
+  .animate-gold-pulse {
+    animation: none;
+  }
+}
