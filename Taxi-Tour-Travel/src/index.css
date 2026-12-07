@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ocean: #0D4C6B;
+  --color-ocean-bright: #11698E;
+  --color-sky: #0EA5E9;
+  --color-sunset: #F59E0B;
+  --color-sand: #FFFBF2;
+  --color-mist: #F0F7FA;
+  --color-ink: #1E293B;
+  --color-ink-muted: #5B6B79;
+  --font-sans: "Archivo", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #FFFFFF;
+    scroll-padding-top: 76px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(14, 165, 233, 0.45) #F0F7FA;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Kunci scroll halaman belakang saat pop-up modal terbuka */
+  html:has(dialog[open]),
+  body:has(dialog[open]) {
+    overflow: hidden !important;
+  }
+
+  /* Sembunyikan panah bawaan input number */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F0F7FA;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(17, 105, 142, 0.45);
+    border-radius: 9999px;
+    border: 2px solid #F0F7FA;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #0D4C6B;
+  }
+
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(17, 105, 142, 0.45) transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(17, 105, 142, 0.45);
+    border-radius: 9999px;
+  }
+}
+
+dialog::backdrop {
+  background-color: rgba(13, 76, 107, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+  animation: modal-pop 160ms ease-out;
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+.animate-route-dash {
+  animation: route-dash 2.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-route-dash {
+    animation: none;
+  }
+}
