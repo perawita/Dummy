@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="bg-buna" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2942"/>
+      <stop offset="45%" stop-color="#1E6FB8"/>
+      <stop offset="100%" stop-color="#22A6B3"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#bg-buna)"/>
+  <circle cx="510" cy="92" r="52" fill="#F5B942" fill-opacity="0.9"/>
+  <!-- Manado Tua Island Silhouette -->
+  <path d="M170 245 Q280 110 385 125 Q460 155 520 245 Z" fill="#0B1F33" fill-opacity="0.75"/>
+  <!-- Ocean Waves -->
+  <path d="M0 245 Q160 225 320 245 T640 245 L640 380 L0 380 Z" fill="#081726" fill-opacity="0.65"/>
+  <path d="M0 285 Q140 270 280 288 T640 280" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5"/>
+  <path d="M40 320 Q200 305 360 322 T610 315" stroke="#F5B942" stroke-opacity="0.55" stroke-width="2"/>
+  <!-- Boat Silhouette -->
+  <path d="M110 265 H230 L210 285 H128 Z" fill="#FFFFFF" fill-opacity="0.9"/>
+  <path d="M155 265 V225 L195 258 H155 Z" fill="#E59500"/>
+</svg>

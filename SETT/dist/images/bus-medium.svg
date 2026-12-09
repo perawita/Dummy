@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="bg-bus1" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2942"/>
+      <stop offset="65%" stop-color="#1E6FB8"/>
+      <stop offset="100%" stop-color="#3894D8"/>
+    </linearGradient>
+    <linearGradient id="sun-bus1" x1="320" y1="40" x2="320" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5B942" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E59500" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#bg-bus1)"/>
+  <circle cx="490" cy="110" r="78" fill="url(#sun-bus1)"/>
+  <path d="M0 245 Q140 180 280 230 T640 215 L640 380 L0 380 Z" fill="#0B1F33" fill-opacity="0.55"/>
+  <rect y="295" width="640" height="85" fill="#081726"/>
+  <line x1="20" y1="338" x2="620" y2="338" stroke="#E59500" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="24 18"/>
+  <!-- Modern Medium Tour Bus -->
+  <g transform="translate(150, 178)">
+    <rect x="0" y="16" width="330" height="106" rx="18" fill="#FFFFFF"/>
+    <path d="M18 32 H286 C304 32 316 44 320 62 L324 80 H18 Z" fill="#0F2942"/>
+    <rect x="26" y="40" width="52" height="32" rx="4" fill="#3894D8" fill-opacity="0.8"/>
+    <rect x="86" y="40" width="52" height="32" rx="4" fill="#3894D8" fill-opacity="0.8"/>
+    <rect x="146" y="40" width="52" height="32" rx="4" fill="#3894D8" fill-opacity="0.8"/>
+    <rect x="206" y="40" width="52" height="32" rx="4" fill="#3894D8" fill-opacity="0.8"/>
+    <path d="M266 40 H305 C312 48 316 60 318 72 H266 Z" fill="#F5B942" fill-opacity="0.85"/>
+    <rect x="0" y="92" width="330" height="10" fill="#E59500"/>
+    <circle cx="72" cy="124" r="22" fill="#081726" stroke="#CBD8E6" stroke-width="4"/>
+    <circle cx="72" cy="124" r="8" fill="#E59500"/>
+    <circle cx="264" cy="124" r="22" fill="#081726" stroke="#CBD8E6" stroke-width="4"/>
+    <circle cx="264" cy="124" r="8" fill="#E59500"/>
+  </g>
+</svg>

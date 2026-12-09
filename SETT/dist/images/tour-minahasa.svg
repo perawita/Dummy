@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="bg-mina" x1="0" y1="0" x2="0" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E6FB8"/>
+      <stop offset="55%" stop-color="#5BA3D9"/>
+      <stop offset="100%" stop-color="#F5B942"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#bg-mina)"/>
+  <circle cx="480" cy="120" r="64" fill="#FFF3D1" fill-opacity="0.85"/>
+  <!-- Lokon / Mahawu Volcano & Lake Tondano -->
+  <path d="M0 260 L130 145 L250 235 L390 120 L540 250 L640 210 L640 380 L0 380 Z" fill="#0F2942" fill-opacity="0.72"/>
+  <path d="M0 285 Q180 235 340 275 T640 265 L640 380 L0 380 Z" fill="#0B1F33"/>
+  <path d="M0 315 Q160 300 320 318 T640 310 L640 380 L0 380 Z" fill="#1E6FB8" fill-opacity="0.45"/>
+  <path d="M120 338 H520" stroke="#F5B942" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="14 10"/>
+</svg>

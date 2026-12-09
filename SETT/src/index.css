@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --sett-navy: #0f2942;
+    --sett-sky: #1e6fb8;
+    --sett-gold: #e59500;
+    --sett-mist: #f4f7fa;
+    --sett-border: #dce5ee;
+  }
+
+  html {
+    font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    scroll-behavior: smooth;
+    color: var(--sett-navy);
+    background-color: #ffffff;
+    scrollbar-width: thin;
+    scrollbar-color: #1e6fb8 #f4f7fa;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f7fa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1e6fb8 0%, #0f2942 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e59500;
+}
+
+dialog[open] {
+  animation: dialogPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dialogPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes compassDrift {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-compass-drift {
+  animation: compassDrift 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-compass-drift {
+    animation: none;
+  }
+}
