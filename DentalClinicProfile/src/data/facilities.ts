@@ -5,50 +5,43 @@ export interface FacilityItem {
   description: string;
   detailPoints: string[];
   image: string;
-  isPlaceholder: boolean;
 }
 
 export const FACILITIES: FacilityItem[] = [
   {
     id: "ruang-perawatan",
-    title: "Ruang Perawatan & Dental Unit",
+    title: "Ruang Perawatan Modern",
     category: "Area Tindakan",
-    description:
-      "Ruang pemeriksaan yang dirancang tenang dan rapi untuk mendukung kenyamanan pasien selama konsultasi maupun tindakan.",
+    description: "Ruang pemeriksaan privat, bersih, dan tenang untuk kenyamanan pasien.",
     detailPoints: [
-      "Tata ruang privat untuk menjaga kenyamanan dan ketenangan pasien",
-      "Pencahayaan serta sirkulasi udara yang terjaga selama tindakan",
-      "Penataan peralatan medis yang rapi untuk mendukung efisiensi dokter",
+      "Tata ruang privat untuk kenyamanan dan ketenangan pasien",
+      "Pencahayaan serta sirkulasi udara terjaga",
+      "Peralatan medis tertata rapi",
     ],
-    image: "/images/facility-exam.svg",
-    isPlaceholder: true,
+    image: "/images/facility-treatment.jpg",
   },
   {
     id: "sterilisasi-peralatan",
-    title: "Standar Kebersihan & Peralatan Klinik",
+    title: "Standar Sterilisasi",
     category: "Higienitas",
-    description:
-      "Pengelolaan instrumen dan area tindakan mengutamakan kebersihan serta kerapian sebelum dan sesudah pelayanan.",
+    description: "Kebersihan instrumen dan area kerja selalu dijaga sebelum setiap tindakan.",
     detailPoints: [
-      "Prosedur kebersihan dan sterilisasi instrumen sebelum digunakan",
-      "Pembersihan permukaan area kerja secara berkala antar pasien",
-      "Penggunaan perlengkapan sekali pakai untuk menjaga higienitas",
+      "Prosedur kebersihan & sterilisasi instrumen medis",
+      "Pembersihan area kerja berkala antar pasien",
+      "Perlengkapan sekali pakai untuk higienitas",
     ],
-    image: "/images/facility-tools.svg",
-    isPlaceholder: true,
+    image: "/images/facility-sterile.jpg",
   },
   {
     id: "ruang-tunggu",
-    title: "Area Resepsionis & Ruang Tunggu",
+    title: "Ruang Tunggu Nyaman",
     category: "Kenyamanan Pasien",
-    description:
-      "Area penyambutan pasien sebelum jadwal konsultasi dimulai dengan suasana yang bersih dan ramah keluarga.",
+    description: "Area resepsionis bersih dan ramah keluarga sebelum jadwal konsultasi.",
     detailPoints: [
-      "Tempat duduk nyaman bagi pasien maupun pendamping keluarga",
-      "Alur registrasi ringkas setelah konfirmasi jadwal melalui WhatsApp",
-      "Suasana ruang tunggu yang tenang, bersih, dan tertata rapi",
+      "Tempat duduk nyaman untuk pasien & pendamping",
+      "Alur registrasi cepat via konfirmasi WhatsApp",
+      "Suasana ruang tunggu tenang dan rapi",
     ],
-    image: "/images/facility-waiting.svg",
-    isPlaceholder: true,
+    image: "/images/facility-clinic.jpg",
   },
 ];

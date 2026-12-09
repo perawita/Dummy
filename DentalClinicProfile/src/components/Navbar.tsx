@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { id: "beranda", label: "Beranda" },
   { id: "tentang", label: "Tentang" },
   { id: "layanan", label: "Layanan" },
+  { id: "hasil", label: "Hasil" },
   { id: "dokter", label: "Dokter" },
   { id: "fasilitas", label: "Fasilitas" },
   { id: "ulasan", label: "Ulasan" },
@@ -60,7 +61,7 @@ export function Navbar({ activeSection }: NavbarProps) {
           className={`hidden lg:flex items-center overflow-hidden transition-all duration-300 ease-out ${
             isCompact
               ? "max-w-0 opacity-0 scale-95 pointer-events-none"
-              : "max-w-[820px] opacity-100 scale-100 gap-6"
+              : "max-w-[960px] opacity-100 scale-100 gap-4 xl:gap-5"
           }`}
           aria-hidden={isCompact}
         >
@@ -72,7 +73,7 @@ export function Navbar({ activeSection }: NavbarProps) {
                   key={item.id}
                   href={`#${item.id}`}
                   tabIndex={isCompact ? -1 : 0}
-                  className={`rounded-full px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors ${
+                  className={`rounded-full px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors ${
                     isActive
                       ? "bg-[#F7F1E3] text-[#9A7222]"
                       : "text-[#5E5B54] hover:bg-[#FAF8F5] hover:text-[#121417]"

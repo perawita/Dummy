@@ -4,6 +4,7 @@ import { MobileBottomBar } from "./components/MobileBottomBar";
 import { HeroSection } from "./components/HeroSection";
 import { AboutSection } from "./components/AboutSection";
 import { ServicesSection } from "./components/ServicesSection";
+import { ResultsGallerySection } from "./components/ResultsGallerySection";
 import { DoctorsSection } from "./components/DoctorsSection";
 import { FacilitiesSection } from "./components/FacilitiesSection";
 import { TestimonialsSection } from "./components/TestimonialsSection";
@@ -16,6 +17,7 @@ const SECTION_IDS = [
   "beranda",
   "tentang",
   "layanan",
+  "hasil",
   "dokter",
   "fasilitas",
   "ulasan",
@@ -26,7 +28,19 @@ const SECTION_IDS = [
 export function App() {
   const activeSection = useActiveSection(SECTION_IDS);
   const [preselectedService, setPreselectedService] = useState("");
+  const [serviceTick, setServiceTick] = useState(0);
   const [preselectedDoctor, setPreselectedDoctor] = useState("");
+  const [doctorTick, setDoctorTick] = useState(0);
+
+  const handleSelectService = (serviceTitle: string) => {
+    setPreselectedService(serviceTitle);
+    setServiceTick((t) => t + 1);
+  };
+
+  const handleSelectDoctor = (doctorName: string) => {
+    setPreselectedDoctor(doctorName);
+    setDoctorTick((t) => t + 1);
+  };
 
   return (
     <div className="min-h-screen bg-white text-[#121417] antialiased">
@@ -34,13 +48,16 @@ export function App() {
       <main>
         <HeroSection />
         <AboutSection />
-        <ServicesSection onSelectService={setPreselectedService} />
-        <DoctorsSection onSelectDoctor={setPreselectedDoctor} />
+        <ServicesSection onSelectService={handleSelectService} />
+        <ResultsGallerySection onSelectService={handleSelectService} />
+        <DoctorsSection onSelectDoctor={handleSelectDoctor} />
         <FacilitiesSection />
         <TestimonialsSection />
         <AppointmentAndContactSection
           preselectedService={preselectedService}
+          serviceTick={serviceTick}
           preselectedDoctor={preselectedDoctor}
+          doctorTick={doctorTick}
         />
       </main>
       <Footer />

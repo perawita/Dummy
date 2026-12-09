@@ -1,43 +1,39 @@
 export const CLINIC_INFO = {
   name: "New Life Dental Clinic",
   shortName: "New Life",
-  tagline: "Perawatan Gigi Profesional & Nyaman di Surakarta",
+  tagline: "Klinik Gigi Profesional di Surakarta",
   email: "newlifedentalclinicsolo@gmail.com",
   whatsappDisplay: "0813-2941-9559",
   whatsappNumber: "6281329419559",
   address:
     "Jl. Gatot Subroto No.289 B, Kratonan, Kec. Serengan, Kota Surakarta, Jawa Tengah 57153, Indonesia",
-  shortAddress: "Jl. Gatot Subroto No.289 B, Kratonan, Serengan, Surakarta",
+  shortAddress: "Jl. Gatot Subroto No.289 B, Kratonan, Surakarta",
   instagramUrl: "https://www.instagram.com/p/CvbmiAfPt2m/",
-  instagramHandle: "@newlifedentalclinicsolo",
+  instagramHandle: "@newlife.dentalclinicsolo",
   googleMapsSearchUrl: "https://maps.app.goo.gl/VEwpNFFB61zqZ62s9?g_st=ic",
   googleMapsEmbedUrl:
     "https://www.google.com/maps?q=New+Life+Dental+Clinic+Jl.+Gatot+Subroto+No.289+B+Kratonan+Serengan+Surakarta&output=embed",
-  hoursNote: "Buka pukul 09.00 – 21.00 WIB atau dengan perjanjian melalui admin WhatsApp.",
+  hoursNote: "Buka setiap hari 09.00 – 21.00 WIB atau dengan perjanjian.",
   practiceHours: [
-    { day: "Setiap Hari", time: "09.00 – 21.00 WIB atau dengan Perjanjian" },
-    { day: "Reservasi", time: "Konfirmasi jadwal via WhatsApp 0813-2941-9559" },
+    { day: "Setiap Hari", time: "09.00 – 21.00 WIB / Perjanjian" },
+    { day: "Reservasi", time: "WhatsApp 0813-2941-9559" },
   ],
   highlights: [
     {
-      title: "Pendekatan Ramah & Terstruktur",
-      description:
-        "Pasien dapat memahami rencana perawatan secara jelas sejak sesi konsultasi awal bersama dokter.",
+      title: "Konsultasi Komunikatif",
+      description: "Penjelasan kondisi gigi & rencana tindakan secara jelas.",
     },
     {
-      title: "Peralatan Modern & Higienis",
-      description:
-        "Ruang perawatan dirancang bersih dengan standar sterilisasi instrumen untuk kenyamanan pasien.",
+      title: "Alat Bersih & Modern",
+      description: "Ruang tindakan nyaman dengan standar sterilisasi terjaga.",
     },
     {
-      title: "Lokasi Strategis di Surakarta",
-      description:
-        "Mudah dijangkau di kawasan Jl. Gatot Subroto, Kratonan, Serengan dengan akses parkir yang nyaman.",
+      title: "Lokasi Strategis Solo",
+      description: "Mudah dijangkau di Jl. Gatot Subroto, Serengan.",
     },
     {
-      title: "Reservasi Praktis via WhatsApp",
-      description:
-        "Jadwal kunjungan dan ketersediaan dokter dapat dikoordinasikan langsung dengan admin klinik.",
+      title: "Reservasi Cepat",
+      description: "Atur jadwal kunjungan langsung via WhatsApp admin.",
     },
   ],
 } as const;

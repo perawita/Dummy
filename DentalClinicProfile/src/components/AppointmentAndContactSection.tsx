@@ -20,7 +20,9 @@ import { DOCTORS } from "../data/doctors";
 
 interface AppointmentAndContactSectionProps {
   preselectedService: string;
+  serviceTick: number;
   preselectedDoctor: string;
+  doctorTick: number;
 }
 
 const TIME_SLOTS = [
@@ -54,7 +56,9 @@ function formatDateID(date: Date): string {
 
 export function AppointmentAndContactSection({
   preselectedService,
+  serviceTick,
   preselectedDoctor,
+  doctorTick,
 }: AppointmentAndContactSectionProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -80,21 +84,35 @@ export function AppointmentAndContactSection({
   const [validationError, setValidationError] = useState<string | null>(null);
   const errorDialogRef = useRef<HTMLDialogElement>(null);
 
+  const [serviceHighlighted, setServiceHighlighted] = useState(false);
+  const [doctorHighlighted, setDoctorHighlighted] = useState(false);
+
   const serviceRef = useRef<HTMLDivElement>(null);
   const doctorRef = useRef<HTMLDivElement>(null);
   const calendarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (preselectedService) {
+    if (serviceTick > 0 && preselectedService) {
       setSelectedService(preselectedService);
+      setNotes((prev) =>
+        !prev.trim() || prev.startsWith("Ingin menjadwalkan layanan ")
+          ? `Ingin menjadwalkan layanan ${preselectedService}.`
+          : prev
+      );
+      setServiceHighlighted(true);
+      const timer = window.setTimeout(() => setServiceHighlighted(false), 1800);
+      return () => window.clearTimeout(timer);
     }
-  }, [preselectedService]);
+  }, [preselectedService, serviceTick]);
 
   useEffect(() => {
-    if (preselectedDoctor) {
+    if (doctorTick > 0 && preselectedDoctor) {
       setSelectedDoctor(preselectedDoctor);
+      setDoctorHighlighted(true);
+      const timer = window.setTimeout(() => setDoctorHighlighted(false), 1800);
+      return () => window.clearTimeout(timer);
     }
-  }, [preselectedDoctor]);
+  }, [preselectedDoctor, doctorTick]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -218,83 +236,88 @@ export function AppointmentAndContactSection({
                 kami di Surakarta.
               </p>
 
-              <dl className="mt-6 divide-y divide-[#E6E0D4] border-y border-[#E6E0D4] text-sm">
-                <div className="py-3.5 flex items-start justify-between gap-4">
-                  <dt className="flex items-center gap-2 font-semibold text-[#121417] shrink-0">
-                    <Clock className="h-4 w-4 text-[#9A7222]" />
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-[#E6E0D4] bg-[#FAF8F5] p-3.5 text-left">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#9A7222]">
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Jam Praktik</span>
-                  </dt>
-                  <dd className="text-right text-[#4F4D47]">
-                    <span className="block font-semibold text-[#121417]">
-                      09.00 – 21.00 WIB
+                  </div>
+                  <p className="mt-1.5 text-sm font-bold text-[#121417]">
+                    09.00 – 21.00 WIB
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#5E5B54]">
+                    Setiap hari atau perjanjian
+                  </p>
+                </div>
+
+                <a
+                  href={`https://wa.me/${CLINIC_INFO.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-xl border border-[#E6E0D4] bg-[#FAF8F5] p-3.5 text-left transition-colors hover:border-[#B5892E]/70"
+                >
+                  <div className="flex items-center justify-between text-xs font-semibold text-[#9A7222]">
+                    <span className="inline-flex items-center gap-2">
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>WhatsApp Admin</span>
                     </span>
-                    <span className="text-xs text-[#5E5B54]">
-                      Setiap hari atau dengan perjanjian
+                    <ExternalLink className="h-3 w-3 opacity-70 group-hover:opacity-100" aria-hidden="true" />
+                  </div>
+                  <p className="mt-1.5 text-sm font-bold text-[#121417] group-hover:text-[#9A7222]">
+                    {CLINIC_INFO.whatsappDisplay}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#5E5B54]">
+                    Respon cepat konfirmasi jadwal
+                  </p>
+                </a>
+
+                <a
+                  href={`mailto:${CLINIC_INFO.email}`}
+                  className="group rounded-xl border border-[#E6E0D4] bg-[#FAF8F5] p-3.5 text-left transition-colors hover:border-[#B5892E]/70"
+                >
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#9A7222]">
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Email Resmi</span>
+                  </div>
+                  <p className="mt-1.5 truncate text-xs sm:text-sm font-bold text-[#121417] group-hover:text-[#9A7222]">
+                    {CLINIC_INFO.email}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#5E5B54]">
+                    Pertanyaan &amp; korespondensi
+                  </p>
+                </a>
+
+                <a
+                  href={CLINIC_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-xl border border-[#E6E0D4] bg-[#FAF8F5] p-3.5 text-left transition-colors hover:border-[#B5892E]/70"
+                >
+                  <div className="flex items-center justify-between text-xs font-semibold text-[#9A7222]">
+                    <span className="inline-flex items-center gap-2">
+                      <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Instagram</span>
                     </span>
-                  </dd>
-                </div>
+                    <ExternalLink className="h-3 w-3 opacity-70 group-hover:opacity-100" aria-hidden="true" />
+                  </div>
+                  <p className="mt-1.5 truncate text-xs sm:text-sm font-bold text-[#121417] group-hover:text-[#9A7222]">
+                    {CLINIC_INFO.instagramHandle}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#5E5B54]">
+                    Edukasi &amp; dokumentasi kasus
+                  </p>
+                </a>
+              </div>
 
-                <div className="py-3.5 flex items-center justify-between gap-4">
-                  <dt className="flex items-center gap-2 font-semibold text-[#121417] shrink-0">
-                    <MessageCircle className="h-4 w-4 text-[#9A7222]" />
-                    <span>WhatsApp</span>
-                  </dt>
-                  <dd className="text-right">
-                    <a
-                      href={`https://wa.me/${CLINIC_INFO.whatsappNumber}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-[#9A7222] hover:text-[#121417] hover:underline"
-                    >
-                      <span>{CLINIC_INFO.whatsappDisplay}</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </dd>
+              <div className="mt-3 rounded-xl border border-[#E6E0D4] bg-[#FAF8F5] p-3.5 text-left">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#9A7222]">
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Alamat Klinik</span>
                 </div>
-
-                <div className="py-3.5 flex items-center justify-between gap-4">
-                  <dt className="flex items-center gap-2 font-semibold text-[#121417] shrink-0">
-                    <Mail className="h-4 w-4 text-[#9A7222]" />
-                    <span>Email</span>
-                  </dt>
-                  <dd className="text-right min-w-0">
-                    <a
-                      href={`mailto:${CLINIC_INFO.email}`}
-                      className="block truncate text-[#4F4D47] hover:text-[#9A7222] hover:underline"
-                    >
-                      {CLINIC_INFO.email}
-                    </a>
-                  </dd>
-                </div>
-
-                <div className="py-3.5 flex items-center justify-between gap-4">
-                  <dt className="flex items-center gap-2 font-semibold text-[#121417] shrink-0">
-                    <Instagram className="h-4 w-4 text-[#9A7222]" />
-                    <span>Instagram</span>
-                  </dt>
-                  <dd className="text-right">
-                    <a
-                      href={CLINIC_INFO.instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-[#9A7222] hover:text-[#121417] hover:underline"
-                    >
-                      <span>{CLINIC_INFO.instagramHandle}</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </dd>
-                </div>
-
-                <div className="py-3.5">
-                  <dt className="flex items-center gap-2 font-semibold text-[#121417]">
-                    <MapPin className="h-4 w-4 text-[#9A7222]" />
-                    <span>Alamat</span>
-                  </dt>
-                  <dd className="mt-1.5 leading-relaxed text-[#4F4D47]">
-                    {CLINIC_INFO.address}
-                  </dd>
-                </div>
-              </dl>
+                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#4F4D47]">
+                  {CLINIC_INFO.address}
+                </p>
+              </div>
             </div>
 
             <div className="overflow-hidden rounded-xl border border-[#E6E0D4] bg-white">
@@ -321,8 +344,8 @@ export function AppointmentAndContactSection({
           </div>
 
           {/* Right Column: Reservasi Form */}
-          <div className="lg:col-span-6">
-            <div className="rounded-xl border border-[#E6E0D4] bg-[#FAF8F5] p-6 sm:p-8">
+          <div id="reservasi-form" className="lg:col-span-6 scroll-mt-24">
+            <div className="rounded-xl border border-[#E6E0D4] border-t-4 border-t-[#B5892E] bg-[#FAF8F5] p-6 shadow-sm sm:p-8">
               <div className="text-left">
                 <h2 className="text-2xl font-bold tracking-tight text-[#121417]">
                   Reservasi Konsultasi
@@ -331,6 +354,20 @@ export function AppointmentAndContactSection({
                   Isi data singkat di bawah untuk mengirim permintaan jadwal langsung ke
                   WhatsApp admin klinik.
                 </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#4F4D47]">
+                  <span className="rounded-full border border-[#E6E0D4] bg-white px-2.5 py-1 text-[#121417]">
+                    1. Isi Data
+                  </span>
+                  <span aria-hidden="true" className="text-[#9A7222]">→</span>
+                  <span className="rounded-full border border-[#E6E0D4] bg-white px-2.5 py-1 text-[#121417]">
+                    2. Kirim ke WhatsApp
+                  </span>
+                  <span aria-hidden="true" className="text-[#9A7222]">→</span>
+                  <span className="rounded-full border border-[#E6E0D4] bg-white px-2.5 py-1 text-[#121417]">
+                    3. Admin Konfirmasi
+                  </span>
+                </div>
               </div>
 
               <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
@@ -384,7 +421,11 @@ export function AppointmentAndContactSection({
                         setDoctorOpen(false);
                         setCalendarOpen(false);
                       }}
-                      className="mt-1.5 flex w-full items-center justify-between rounded-lg border border-[#E6E0D4] bg-white px-3.5 py-2.5 text-left text-sm text-[#121417] transition-colors hover:border-[#B5892E] focus:border-[#B5892E] focus:outline-none cursor-pointer"
+                      className={`mt-1.5 flex w-full items-center justify-between rounded-lg border bg-white px-3.5 py-2.5 text-left text-sm text-[#121417] transition-all hover:border-[#B5892E] focus:border-[#B5892E] focus:outline-none cursor-pointer ${
+                        serviceHighlighted
+                          ? "border-[#B5892E] ring-2 ring-[#B5892E]/40"
+                          : "border-[#E6E0D4]"
+                      }`}
                       aria-expanded={serviceOpen}
                     >
                       <span className="truncate">{selectedService}</span>
@@ -433,7 +474,11 @@ export function AppointmentAndContactSection({
                         setServiceOpen(false);
                         setCalendarOpen(false);
                       }}
-                      className="mt-1.5 flex w-full items-center justify-between rounded-lg border border-[#E6E0D4] bg-white px-3.5 py-2.5 text-left text-sm text-[#121417] transition-colors hover:border-[#B5892E] focus:border-[#B5892E] focus:outline-none cursor-pointer"
+                      className={`mt-1.5 flex w-full items-center justify-between rounded-lg border bg-white px-3.5 py-2.5 text-left text-sm text-[#121417] transition-all hover:border-[#B5892E] focus:border-[#B5892E] focus:outline-none cursor-pointer ${
+                        doctorHighlighted
+                          ? "border-[#B5892E] ring-2 ring-[#B5892E]/40"
+                          : "border-[#E6E0D4]"
+                      }`}
                       aria-expanded={doctorOpen}
                     >
                       <span className="truncate">{selectedDoctor}</span>
